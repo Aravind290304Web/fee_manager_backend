@@ -1,0 +1,77 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+    <h1>Edit Fee Structure for {{ fee_structure.course.course_name }}</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <label for="sem1">Semester 1 Fee:</label>
+        <input type="number" id="sem1" name="sem1_amount" value="{{ fee_structure.sem1_amount }}" required><br>
+
+        <label for="sem2">Semester 2 Fee:</label>
+        <input type="number" id="sem2" name="sem2_amount" value="{{ fee_structure.sem2_amount }}" required><br>
+
+        <label for="sem3">Semester 3 Fee:</label>
+        <input type="number" id="sem3" name="sem3_amount" value="{{ fee_structure.sem3_amount }}" required><br>
+
+        <label for="sem4">Semester 4 Fee:</label>
+        <input type="number" id="sem4" name="sem4_amount" value="{{ fee_structure.sem4_amount }}" required><br>
+
+        <label for="sem5">Semester 5 Fee:</label>
+        <input type="number" id="sem5" name="sem5_amount" value="{{ fee_structure.sem5_amount }}" required><br>
+
+        <label for="sem6">Semester 6 Fee:</label>
+        <input type="number" id="sem6" name="sem6_amount" value="{{ fee_structure.sem6_amount }}" required><br>
+
+        <label for="due_date">Due Date:</label>
+        <input type="date" id="due_date" name="due_date" value="{{ fee_structure.due_date }}" required><br>
+
+        <label for="fine">Fine Per Week:</label>
+        <input type="number" id="fine" name="fine_per_week" value="{{ fee_structure.fine_per_week }}" required><br>
+
+        <button type="submit" class="save-btn">Save Changes</button>
+    </form>
+
+    <style>
+        form {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 45px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+        }
+        .save-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .save-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        body {
+            background-color: #f8f8f8;
+        }
+    </style>
+{% endblock %}

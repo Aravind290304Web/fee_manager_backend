@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        h1.sitename {
+            font-size: 60px;
+            font-family: 'Poppins', serif;
+            font-style: normal;
+            font-weight: 500;
+            color: blue;
+            margin-bottom: 0;
+        }
+        h1.login{
+            margin-top: 50px;
+            font-family:'Poppins', serif;
+            font-weight: 500;
+        }
+        h3 {
+            margin-top: 0%;
+            margin-bottom: 0%;
+            color: grey;
+            font-weight: lighter;
+            font-family: 'Poppins', serif;
+        }
+        p {
+            font-family: segoe UI;
+            font-weight:lighter;
+        }
+        select {
+            margin-top: 10px;
+            padding-top:10px;
+            padding-bottom:10px;
+            padding-left:25px;
+            padding-right:30px;
+            border-width:1px;
+            border-radius: 40px;
+            margin-left: 15px;
+        }
+        .input-box input{
+            margin-top: 10px;
+            padding-top:10px;
+            padding-bottom:10px;
+            padding-left:20px;
+            padding-right:0px;
+            border-width:1px;
+            border-radius: 10px;
+            margin-left: 15px;
+            width: 250px;
+        }
+        .input-box:active {
+            border-color: cornflowerblue;
+        }
+        .btn{
+            background-color: blue;
+            border: none;
+            color: white;
+            width:270px;
+            border-radius: 50px;
+            font-family:'Poppins', serif;
+            font-weight: 500;
+            font-size:16px;
+            padding-top:10px;
+            padding-bottom:10px;
+            padding-left:10px;
+            padding-right:10px;
+            transition: opacity 0.3s, box-shadow 0.3s, background-color 0.15s;
+            margin-left: 15px;
+        }
+        .btn:hover{
+            cursor:pointer;
+            opacity: 1.5;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+        }
+        .btn:active{
+            background-color: white;
+            color: blue;
+        }
+        body {
+            font-family: 'Poppins', serif;
+        }
+    </style>
+</head>
+<body align="center">
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <h1 class="sitename">Fee Manager</h1>
+        <br>
+        <h3>To Login as Admin, enter the corresponding username and password</h3><br>
+        <h3>To Login as Account Clerk, enter the corresponding username and password</h3>
+        <h1 class="login">Login</h1>
+
+        <div class="input-box">
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+        <div class="input-box">
+            <input type="password" name="password" placeholder="Password" required>
+            
+        </div>
+
+        <br>
+        <div>
+            <button type="submit" class="btn"> Log in </button>
+        </div>
+    </form>
+</body>
+</html>
+

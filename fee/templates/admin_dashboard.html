@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            display: flex;
+            font-family: 'Poppins', serif;
+        }
+        .container-fluid {
+            display: flex;
+            padding: 0;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #007bff;
+            padding: 20px;
+            width: 270px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        
+        .main-content {
+            margin-left: 300px; /* Ensure main content has space for the sidebar */
+            padding: 20px;
+            width: calc(100% - 300px); /* Adjust width dynamically */
+            min-height: 100vh;
+        }
+
+        h3.title {
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .navbar-btn {
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .navbar-btn a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .navbar-btn:hover {
+            background-color: cornflowerblue;
+        }
+
+        .navbar-btn a:hover {
+            color: white;
+        }
+
+        h1.dashboard {
+            color: blue;
+            font-weight: bold;
+            display: inline-block;
+        }
+        h2.usertype {
+            color: black;
+            font-weight: normal;
+            display: inline-block;
+        }
+        .content {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3 class="title">Fee Manager</h3>
+            <br>
+            <br>
+            <div class="navbar-btn">
+                <h4><a href="{% url 'fee-structure-admin' %}">Fee Structure</a></h4>
+            </div>
+            <!--<div class="navbar-btn">
+                <h4><a href="#payments">Payments</a></h4>
+            </div>-->
+            <div class="navbar-btn">
+                <h4><a href="{% url 'students-list' %}">Students</a></h4>
+            </div>
+            <div class="navbar-btn">
+                <h4><a href="{% url 'courses-list' %}">Courses</a></h4>
+            </div>
+            <div class="navbar-btn">
+                <h4><a href="{% url 'admin-notifications' %}">Send Notifications</a></h4>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="usertype">Admin</h2>
+            <h1 class="dashboard">Dashboard</h1>
+            
+            <div class="content">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+    <!--<div class="card p-4 mt-4">
+        <h3>Send Fee Notifications</h3>
+        <label for="courseSelect" class="form-label">Select Course:</label>
+        <select id="courseSelect" class="form-select">
+            <option value="">-- Select Course --</option>
+            {% for course in courses %}
+                <option value="{{ course.id }}">{{ course.course_name }}</option>
+            {% endfor %}
+        </select>
+    
+        <label for="semesterSelect" class="form-label mt-3">Enter Semester:</label>
+        <input type="number" id="semesterSelect" class="form-control" placeholder="e.g., 1, 2, 3...">
+    
+        <button id="sendNotificationsBtn" class="btn btn-primary mt-3">Send Notifications</button>
+    </div>-->
+    
+    <script>
+        /*document.getElementById("sendNotificationsBtn").addEventListener("click", function() {
+            const courseId = document.getElementById("courseSelect").value;
+            const semester = document.getElementById("semesterSelect").value;
+    
+            if (!courseId || !semester) {
+                alert("Please select a course and enter a semester!");
+                return;
+            }
+    
+            fetch("/send-fee-notifications/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "X-CSRFToken": "{{ csrf_token }}" },
+                body: JSON.stringify({ course_id: courseId, semester: semester })
+            })
+            .then(response => response.json())
+            .then(data => alert(data.message))
+            .catch(error => alert("Failed to send notifications!"));
+        });*/
+        /*document.getElementById("sendNotificationsBtn").addEventListener("click", function() {
+            const courseId = document.getElementById("courseSelect").value;
+            const semester = document.getElementById("semesterSelect").value;
+            const csrfToken = document.getElementById("csrf_token").value;  // Fetch CSRF token from hidden input
+
+            // Check if course and semester are selected
+            if (!courseId || !semester) {
+                alert("Please select a course and enter a semester!");
+                return;
+            }
+
+            // Send the request to the backend
+            fetch("/send-fee-notifications/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken  // CSRF token header
+                },
+                body: JSON.stringify({ course_id: courseId, semester: semester })  // Sending course and semester as payload
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("API Response Data:", data);  // Log the entire data received from the API
+                alert(data.message || "No message received!");  // Show the message or fallback
+            })
+            .catch(error => {
+                console.error("Error:", error);  // Log the error to the console
+                alert("Failed to send notifications!");  // Show a failure message
+            });
+        });*/
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!--<input type="hidden" id="csrf_token" value="{{ csrf_token }}">-->
+</body>
+</html>

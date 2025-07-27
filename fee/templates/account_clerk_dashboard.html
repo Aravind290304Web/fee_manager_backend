@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Clerk Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            display: flex;
+            font-family: 'Poppins', serif;
+        }
+        .container-fluid {
+            display: flex;
+            padding: 0;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #007bff;
+            padding: 20px;
+            width: 270px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        
+        .main-content {
+            margin-left: 300px; /* Ensure main content has space for the sidebar */
+            padding: 20px;
+            width: calc(100% - 300px); /* Adjust width dynamically */
+            min-height: 100vh;
+        }
+
+        h3.title {
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .navbar-btn {
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .navbar-btn a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .navbar-btn:hover {
+            background-color: cornflowerblue;
+        }
+
+        .navbar-btn a:hover {
+            color: white;
+        }
+
+        h1.dashboard {
+            color: blue;
+            font-weight: bold;
+            display: inline-block;
+        }
+        h2.usertype {
+            color: black;
+            font-weight: normal;
+            display: inline-block;
+        }
+        .content {
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3 class="title">Fee Manager</h3>
+            <br>
+            <br>
+            <div class="navbar-btn">
+                <h4><a href="{% url 'fee-structure-clerk' %}">Fee Structure</a></h4>
+            </div>
+            <div class="navbar-btn">
+                <h4><a href="{% url 'payment-details' %}">Payments</a></h4>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="usertype">Account Clerk </h2>
+            <h1 class="dashboard"> Dashboard</h1>
+            
+            <div class="content">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

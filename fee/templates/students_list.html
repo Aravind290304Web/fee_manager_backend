@@ -1,0 +1,65 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+    <h1>Students</h1>
+    <table border="1" width="100%" class="content-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Class No</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Semester</th>
+                <!--<th>Status</th>-->
+            </tr>
+        </thead>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.first_name }}</td>
+            <td>{{ student.last_name }}</td>
+            <td>{{ student.class_no }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.course.course_name }}</td>
+            <td>{{ student.semester }}</td>
+            <!--<td>{{ student.status|yesno:"Active,Inactive" }}</td>-->
+        </tr>
+        {% endfor %}
+    </table>
+    <style>
+        .content-table {
+            width: 80%;
+            border-collapse: collapse;
+            font-family: 'Poppins', serif;
+            margin-top: 50px;
+            margin-left: 150px;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+            background-color: white;
+        }
+        .content-table thead tr{
+            background-color: #007bff;
+            color: white;
+            font-family: 'Poppins', serif;
+            font-size: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .content-table th,
+        .content-table td {
+            padding: 12px 15px;
+        }
+        .content-table tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+        .content-table tbody tr:last-of-type {
+            border-bottom: 2px solid #007bff;
+        }
+    </style>
+{% endblock %}

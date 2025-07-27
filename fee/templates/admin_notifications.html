@@ -1,0 +1,56 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+<!--<div class="card p-4 mt-4" style="width: 350px;">-->
+<div class="card p-4 mt-4" style="width: 350px; margin: auto; display: flex; justify-content: center;">
+    <h3>Send Fee Notifications</h3>
+    <label for="courseSelect" class="form-label">Select Course:</label>
+    <select id="courseSelect" class="form-select">
+        <option value="">-- Select Course --</option>
+        {% for course in courses %}
+            <option value="{{ course.id }}">{{ course.course_name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="semesterSelect" class="form-label mt-3">Enter Semester:</label>
+    <input type="number" id="semesterSelect" class="form-control" placeholder="e.g., 1, 2, 3...">
+
+    <button id="sendNotificationsBtn" class="btn btn-primary mt-3">Send Notifications</button>
+</div>
+<style>
+    
+</style>
+<script>
+    document.getElementById("sendNotificationsBtn").addEventListener("click", function() {
+        const courseId = document.getElementById("courseSelect").value;
+        const semester = document.getElementById("semesterSelect").value;
+        const csrfToken = document.getElementById("csrf_token").value;  // Fetch CSRF token from hidden input
+
+        // Check if course and semester are selected
+        if (!courseId || !semester) {
+            alert("Please select a course and enter a semester!");
+            return;
+        }
+
+        // Send the request to the backend
+        fetch("/send-fee-notifications/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken  // CSRF token header
+            },
+            body: JSON.stringify({ course_id: courseId, semester: semester })  // Sending course and semester as payload
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log("API Response Data:", data);  // Log the entire data received from the API
+            alert(data.message || "No message received!");  // Show the message or fallback
+        })
+        .catch(error => {
+            console.error("Error:", error);  // Log the error to the console
+            alert("Failed to send notifications!");  // Show a failure message
+        });
+    });
+</script>
+<input type="hidden" id="csrf_token" value="{{ csrf_token }}">
+{% endblock %}
